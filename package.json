@@ -37,7 +37,7 @@
     "fastify": "^5.12.8",
     "idb": "^8.0.4",
     "leaflet": "^1.9.4",
-    "leaflet.markercluster": "^1.5.3",
+    "leaflet.markercluster": "^2.0.0",
     "m3-svelte": "7.2.1",
     "pino": "^10.4.0",
     "pino-pretty": "^13.2.0",
