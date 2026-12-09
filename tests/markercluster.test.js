@@ -8,7 +8,7 @@ afterEach(() => {
   dom.window.close();
 });
 
-it("adds marker clustering to Leaflet default export", async () => {
+it("exports a Leaflet marker cluster group", async () => {
   dom = new JSDOM("<!doctype html>");
   vi.stubGlobal("window", dom.window);
   vi.stubGlobal("document", dom.window.document);
@@ -16,8 +16,7 @@ it("adds marker clustering to Leaflet default export", async () => {
   vi.stubGlobal("SVGElement", dom.window.SVGElement);
 
   const leaflet = await import("leaflet");
-  vi.stubGlobal("L", leaflet.default);
-  await import("leaflet.markercluster");
+  const { MarkerClusterGroup } = await import("leaflet.markercluster");
 
-  expect(typeof leaflet.default.markerClusterGroup).toBe("function");
+  expect(new MarkerClusterGroup()).toBeInstanceOf(leaflet.default.LayerGroup);
 });

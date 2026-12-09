@@ -38,7 +38,8 @@
 
   let mapElement: HTMLDivElement;
   let map: Leaflet.Map | undefined;
-  let markerGroup: Leaflet.MarkerClusterGroup | undefined;
+  let markerGroup:
+    import("leaflet.markercluster").MarkerClusterGroup | undefined;
   let vehicleGroup: Leaflet.LayerGroup | undefined;
   let routeGroup: Leaflet.FeatureGroup | undefined;
   let leaflet: typeof import("leaflet") | undefined;
@@ -190,7 +191,7 @@
 
   onMount(async () => {
     const L = await import("leaflet");
-    await import("leaflet.markercluster");
+    const { MarkerClusterGroup } = await import("leaflet.markercluster");
     if (destroyed) return;
 
     leaflet = L.default;
@@ -202,7 +203,7 @@
         maxZoom: 19,
       })
       .addTo(map);
-    markerGroup = leaflet.markerClusterGroup({
+    markerGroup = new MarkerClusterGroup({
       chunkedLoading: true,
       iconCreateFunction: (cluster) =>
         leaflet!.divIcon({
@@ -211,7 +212,7 @@
           iconSize: [44, 44],
         }),
     });
-    map.addLayer(markerGroup);
+    map.addLayer(markerGroup as unknown as Leaflet.Layer);
     vehicleGroup = leaflet.layerGroup().addTo(map);
     routeGroup = leaflet.featureGroup().addTo(map);
     rebuildMarkers(stations, selectedStation, vehicles);
@@ -242,7 +243,6 @@
 
 <style>
   @import "leaflet/dist/leaflet.css";
-  @import "leaflet.markercluster/dist/MarkerCluster.css";
   @import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 
   .station-map {
