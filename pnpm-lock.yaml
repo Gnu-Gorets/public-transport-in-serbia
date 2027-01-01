@@ -218,8 +218,8 @@ importers:
         specifier: ^10.1.8
         version: 10.1.8
       '@fontsource-variable/roboto':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.1
+        version: 6.0.1
       '@ktibow/iconset-material-symbols':
         specifier: ^0.0.1764827375
         version: 0.0.1764827375
@@ -419,8 +419,8 @@ packages:
   '@fastify/static@10.1.8':
     resolution: {integrity: sha512-3CbgWOXJX8f46xxsuOgQl9h0lyQQiABMG40kxRF5PWJk4LyBW5m3mLZoW5glnm2TUTC1gVFCBnqOt5S6zIIIrg==}
 
-  '@fontsource-variable/roboto@5.3.0':
-    resolution: {integrity: sha512-BoaaZiQf8fgtxv07KXkTwx1bKz/EoqIlTXq2OOKKXINxp6qXWdnlChqV+hSaDANS49yyUASFl3OVBMMDTCIHFA==}
+  '@fontsource-variable/roboto@6.0.1':
+    resolution: {integrity: sha512-WGlSZKgDzoDUWBGtNLfuSSK3o9/cnVaMZpemDB54dbIzfTWCsD2br4nfwMK5SsiQBgwb8JolusfxA/GWCN+iIw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2209,7 +2209,7 @@ snapshots:
       fastq: 1.20.3
       glob: 13.0.6
 
-  '@fontsource-variable/roboto@5.3.0': {}
+  '@fontsource-variable/roboto@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
